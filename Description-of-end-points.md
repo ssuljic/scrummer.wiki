@@ -1,5 +1,3 @@
-### User module
-
 * /api/users     
                          
 **Description**: New user creation.  
