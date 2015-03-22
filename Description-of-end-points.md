@@ -65,7 +65,7 @@
 
 **Description**: Search available users (not-members on specified project) by username. Client sends keyword and sever return all users whose username contains keyword.
 **Method**: GET  
-**Input parameters**: project_id, keyword
+**Input parameters**: project_id, keyword  
 **Output**: JSON representation
 {
     "document": {
@@ -98,7 +98,7 @@
 
 **Description**: Get all dashboard data for current user. Dashboard contains all notifications (adjusted representation) and assigned projects for user.  
 **Method**: GET   
-**Input parameters**: NONE 
+**Input parameters**: NONE  
 **Output**: JSON representation  
 {
     "document": {
