@@ -1,3 +1,5 @@
+### User module
+
 * /api/users     
                          
 **Description**: New user creation.  
@@ -31,15 +33,15 @@
 **Description**: Get all members on specified project.  
 **Method**: GET  
 **Input parameters**: project_id  
-**Output**: JSON represantation  
+**Output**: JSON representation  
 {
     "document": {
         "users": [
             {
                 "id": ?,
-                "firstname": ?,
                 "lastname": ?,
                 "email": ?,
+                "firstname": ?,
                 "username": ?,
                 "is_active": ?
             }
@@ -51,3 +53,71 @@
         "stacktrace": ?
     }
 }  
+
+* /api/projects/:project_id/members
+
+**Description**: Add new member on specified project.  
+**Method**: POST  
+**Input parameters**: project_id, id  (user_id)
+**Output**: Message "Member added."  
+
+* /api/projects/:project_id/members/search
+
+**Description**: Search available users (not-members on specified project) by username. Client sends keyword and sever return all users whose username contains keyword.
+**Method**: GET  
+**Input parameters**: project_id, keyword
+**Output**: JSON representation
+{
+    "document": {
+        "users": [
+            {
+                "id": ?,
+                "lastname": ?,
+                "email": ?,
+                "firstname": ?,
+                "username": ?,
+                "is_active": ?
+            }
+        ]
+    },
+    "status": {
+        "message": ?,
+        "exception_message": ?,
+        "stacktrace": ?
+    }
+}  
+
+* /api/projects/:project_id/members/:id
+
+**Description**: Remove member from specified project.  
+**Method**: DELETE  
+**Input parameters**: project_id, id  
+**Output**: Message "Member deleted."
+
+* /api/dashboard
+
+**Description**: Get all dashboard data for current user. Dashboard contains all notifications (adjusted representation) and assigned projects for user.  
+**Method**: GET   
+**Input parameters**: NONE 
+**Output**: JSON representation  
+{
+    "document": {
+        "dashboard": {
+            "content": [
+                {
+                    "project": ?,
+                    "content": ?,
+                    "url": ?
+                }
+            ],
+            "projects": [
+                ?
+            ]
+        }
+    },
+    "status": {
+        "message": ?,
+        "exception_message": ?,
+        "stacktrace": ?
+    }
+}
