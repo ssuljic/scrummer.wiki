@@ -403,8 +403,11 @@
 ### /api/projects
 
 **Description**: Creates new project.  
+
 **Method**: POST
+
 **Input parameters**: NONE  
+
 **Output**: Message "Project added."
 
 ***
@@ -412,8 +415,11 @@
 ### /api/projects
 
 **Description**: Service that shows all projects.  
+
 **Method**: GET
+
 **Input parameters**: NONE  
+
 **Output**: List of all projects (TO-DO add JSON representation)
 
 ***
@@ -421,8 +427,11 @@
 ### /api/projects/:project_id
 
 **Description**: Service that shows project specified by project_id  
+
 **Method**: GET
+
 **Input parameters**: project_id  
+
 **Output**: Specific project (TO-DO add JSON representation)
 
 ***
@@ -430,8 +439,11 @@
 ### /api/projects/:project_id
 
 **Description**: Service that deletes project specified by project_id  
+
 **Method**: DELETE
+
 **Input parameters**: project_id  
+
 **Output**: Message "Project deleted."
 
 ***
@@ -439,8 +451,11 @@
 ### /api/projects/:project_id
 
 **Description**: Service that updates project specified by project_id  
+
 **Method**: PUT
+
 **Input parameters**: project_id, name, code_name, description  
+
 **Output**: Message "Project successfully edited."
 
 ***
@@ -448,8 +463,11 @@
 ### /api/projects/:project_id/tickets
 
 **Description**: Creates new ticket in project specified by project_id parameter  
+
 **Method**: POST
+
 **Input parameters**: project_id, seq, description, estimate, type_id  
+
 **Output**: Message "Ticket added."
 
 ***
@@ -457,8 +475,11 @@
 ### /api/projects/:project_id/tickets
 
 **Description**: List of all tickets in project specified by project_id parameter. 
+
 **Method**: GET
+
 **Input parameters**: project_id  
+
 **Output**: List of all tickets in specified project (TO-DO add JSON representation)
 
 ***
@@ -466,17 +487,23 @@
 ### /api/projects/:project_id/tickets/:ticket_id
 
 **Description**: Shows specific ticket 
+
 **Method**: GET
+
 **Input parameters**: project_id, ticket_id  
+
 **Output**: Tickets in specified project (TO-DO add JSON representation)
 
 ***
 
 ### /api/projects/:project_id/tickets/:ticket_id
 
-**Description**: Updates specific ticket 
+**Description**: Updates specific ticket
+ 
 **Method**: PUT
+
 **Input parameters**: project_id, ticket_id, seq, description, estimate, type_id  
+
 **Output**: Message "Ticket successfully edited."
 
 ***
@@ -485,8 +512,11 @@
 ### /api/projects/:project_id/tickets/:ticket_id
 
 **Description**: Deletes specific ticket 
+
 **Method**: DELETE
+
 **Input parameters**: project_id, ticket_id  
+
 **Output**: Message "Ticket deleted."
 
 ***
