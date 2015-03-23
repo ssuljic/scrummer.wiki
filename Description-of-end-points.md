@@ -135,44 +135,62 @@
 * api/tickets/:ticket_id/comments
 
 **Description**: Creates comment connected to specific user and ticket
+
 **Method**: POST
+
 **Input parameters**: ticket_id,user_id,content
+
 **Output**: Message "Comment created."
 
 * api/tickets/:ticket_id/comments/:id
 
 **Description**: Shows specific comment
+
 **Method**: GET
+
 **Input parameters**: ticket_id,id
+
 **Output**: JSON representation
 { "document": {"foundedComment": "{\"id\":?,\"user_id\":?,\"ticket_id\":?,\"content\":\"?\",\"created_at\":\"?\",\"updated_at\":\"?\"}" },"status": { "message": "OK",  "exception_message": null,  "stacktrace": null}}
 
 * api/tickets/:ticket_id/comments/:id
 
 **Description**: Updates comment
+
 **Method**: PUT/PATCH
+
 **Input parameters**: ticket_id,id
+
 **Output**: Message "Comment successfully edited."
 
 * api/tickets/:ticket_id/comments/:id
 
 **Description**: Deletes comment
+
 **Method**: DELETE
+
 **Input parameters**: ticket_id,id
+
 **Output**: Message "Comment deleted."
 
 * api/users/:user_id/comments
 
 **Description**: Creates comment connected to specific user and ticket
+
 **Method**: POST
+
 **Input parameters**: ticket_id,user_id,content
+
 **Output**: Message "Comment created."
 
 * api/users/:user_id/comments
 
 **Description**: List all comments that are connected to specific user
+
 **Method**: GET
+
 **Input parameters**: user_id
+
 **Output:** JSON representation
 { "document": { "comments": [  {"id": ?, "user_id": ?,  "ticket_id": ?, "content": "?",
    "created_at": "?","updated_at": "?" }]}, "status": { "message": "?", "exception_message": ?,  "stacktrace": ? }}
@@ -180,30 +198,42 @@
 * api/users/:user_id/comments/:id
 
 **Description**: Shows specific comment
+
 **Method**: GET
+
 **Input parameters**: user_id,id
+
 **Output**: JSON representation
 { "document": {"foundedComment": "{\"id\":?,\"user_id\":?,\"ticket_id\":?,\"content\":\"?\",\"created_at\":\"?\",\"updated_at\":\"?\"}" },"status": { "message": "OK",  "exception_message": null,  "stacktrace": null}}
 
 * api/users/:user_id/comments/:id
 
 **Description**: Updates comment
+
 **Method**: PUT/PATCH
+
 **Input parameters**: user_id,id
+
 **Output*: Message "Comment successfully edited."
 
 * api/users/:user_id/comments/:id
 
 **Description**: Deletes comment
+
 **Method**: DELETE
+
 **Input parameters**: ticket_id,id
+
 **Output**: Message "Comment deleted."
 
 * api/projects/:project_id/backlogs
 
 **Description**: Shows all sprints, user stories connected to one project
+
 **Method**: GET
+
 **Input parameters**: project_id
+
 **Output**: JSON representation
 { "document": { "user_stories": [  { "id": ?, "name": "?", "description": "?", "tickets": []  },  ],"sprints": [ { "id": ?, "name": "?","start_date": ?,"end_date": ? } ] }, "status": { "message": "OK", "exception_message": null, "stacktrace": null}}
 
