@@ -1,4 +1,5 @@
 * /api/sessions
+
 **Description**: Authenticates the user
 **Method**: POST
 **Input parameters**: email, password
