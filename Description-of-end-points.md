@@ -122,8 +122,7 @@
 
 * api/tickets/:ticket_id/comments
 
-**Description**: List all comment that are connected to specific ticket
-**Method**: GET
+**Description**: List all comment that are connected to specific ticket**Method**: GET
 **Input parameters**: ticket_id
 **Output**: JSON representation
 { "document": { "comments": [  {"id": ?, "user_id": ?,  "ticket_id": ?, "content": "?",
