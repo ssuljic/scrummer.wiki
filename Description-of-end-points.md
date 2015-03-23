@@ -1,44 +1,57 @@
-* /api/sessions
+# Scrummer API documentation
 
-**Description**: Authenticates the user
-**Method**: POST
-**Input parameters**: email, password
+### /api/sessions
+
+**Description**: Authenticates the user           
+**Method**: POST          
+**Input parameters**: email, password            
 **Output** Session key which is used to sign the other requests
 
-* /api/users     
+***
+
+### /api/users     
                          
 **Description**: New user creation.  
 **Method**: POST    
 **Input parameters**: firstname, lastname, email, username, password, password_confirmation. Username and email needs to be unique.   
 **Output**: Message "User created."  
 
-* /api/users/:id
+***
+
+### /api/users/:id
 
 **Description**: Update of user info except password.  
 **Method**: PUT  
 **Input parameters**: id, firstname, lastname, email, username. Username and email needs to be unique.    
 **Output**: Message "User successfully updated."  
 
-* /api/users/:id/change_password
+***
+
+### /api/users/:id/change_password
 
 **Description**: Change password.  
 **Method**: PUT  
 **Input parameters**: id, old_password, password, password_confirmation    
 **Output**: Message "Password successfully changed."  
 
-* /api/users/:id
+***
+
+### /api/users/:id
 
 **Description**: User can deactivate account. IS_ACTIVE field will be set on FALSE.  
 **Method**: DELETE  
 **Input parameters**: id  
 **Output**: Message "You are deactivated."  
 
-* /api/projects/:project_id/members
+***
+
+### /api/projects/:project_id/members
 
 **Description**: Get all members on specified project.  
 **Method**: GET  
 **Input parameters**: project_id  
-**Output**: JSON representation  
+**Output**: JSON representation
+```json
 {
     "document": {
         "users": [
@@ -57,21 +70,26 @@
         "exception_message": ?,
         "stacktrace": ?
     }
-}  
+}
+```
+***
 
-* /api/projects/:project_id/members
+### /api/projects/:project_id/members
 
 **Description**: Add new member on specified project.  
 **Method**: POST  
 **Input parameters**: project_id, id  (user_id)
 **Output**: Message "Member added."  
 
-* /api/projects/:project_id/members/search
+***
+
+### /api/projects/:project_id/members/search
 
 **Description**: Search available users (not-members on specified project) by username. Client sends keyword and sever return all users whose username contains keyword.
 **Method**: GET  
 **Input parameters**: project_id, keyword  
 **Output**: JSON representation
+```json
 {
     "document": {
         "users": [
@@ -90,28 +108,37 @@
         "exception_message": ?,
         "stacktrace": ?
     }
-}  
+}
+```
 
-* /api/projects/:project_id/members/:id
+
+***
+
+### /api/projects/:project_id/members/:id
 
 **Description**: Remove member from specified project.  
 **Method**: DELETE  
 **Input parameters**: project_id, id  
 **Output**: Message "Member deleted."
 
-* /api/projects/:id/board
+***
 
-**Description** Gets the active sprint of the project with with the id :id, with the tickets and user stories associated with that sprint.
-**Method**: GET
-**Input parameters**: id of project
+### /api/projects/:id/board
+
+**Description** Gets the active sprint of the project with with the id :id, with the tickets and user stories associated with that sprint.        
+**Method**: GET         
+**Input parameters**: id of project         
 **Output**: Board object consisted of active sprint, tickets and user stories attached to it, grouped by ticket status ('to do', 'in progress', 'done'...)
 
-* /api/dashboard
+***
+
+### /api/dashboard
 
 **Description**: Get all dashboard data for current user. Dashboard contains all notifications (adjusted representation) and assigned projects for user.  
 **Method**: GET   
 **Input parameters**: NONE  
-**Output**: JSON representation  
+**Output**: JSON representation
+```json
 {
     "document": {
         "dashboard": {
@@ -133,8 +160,10 @@
         "stacktrace": ?
     }
 }
+```
+***
 
-* api/tickets/:ticket_id/comments
+### api/tickets/:ticket_id/comments
 
 **Description**: List all comment that are connected to specific ticket 
  
@@ -143,10 +172,31 @@
 **Input parameters**: ticket_id
 
 **Output**: JSON representation
-{ "document": { "comments": [  {"id": ?, "user_id": ?,  "ticket_id": ?, "content": "?",
-   "created_at": "?","updated_at": "?" }]}, "status": { "message": "?", "exception_message": ?,  "stacktrace": ? }}
+```json
+{
+    "document": {
+        "comments": [
+            {
+                "id": ?,
+                "user_id": ?,
+                "ticket_id": ?,
+                "content": ?,
+                "created_at": ?,
+                "updated_at": ?
+            }
+        ]
+    },
+    "status": {
+        "message": ?,
+        "exception_message": ?,
+        "stacktrace": ?
+    }
+}
+```
 
-* api/tickets/:ticket_id/comments
+***
+
+### api/tickets/:ticket_id/comments
 
 **Description**: Creates comment connected to specific user and ticket
 
@@ -156,7 +206,9 @@
 
 **Output**: Message "Comment created."
 
-* api/tickets/:ticket_id/comments/:id
+***
+
+### api/tickets/:ticket_id/comments/:id
 
 **Description**: Shows specific comment
 
@@ -165,9 +217,28 @@
 **Input parameters**: ticket_id,id
 
 **Output**: JSON representation
-{ "document": {"foundedComment": "{\"id\":?,\"user_id\":?,\"ticket_id\":?,\"content\":\"?\",\"created_at\":\"?\",\"updated_at\":\"?\"}" },"status": { "message": "OK",  "exception_message": null,  "stacktrace": null}}
+```json
+{
+    "document": {
+        "foundedComment": {
+            "id":?,
+            "user_id":?,
+            "ticket_id":?,
+            "content":?,
+            "created_at":?,
+            "updated_at":?
+        }
+    },
+    "status": {
+        "message": "OK",
+        "exception_message": null,
+        "stacktrace": null
+    }
+}
+```
+***
 
-* api/tickets/:ticket_id/comments/:id
+### api/tickets/:ticket_id/comments/:id
 
 **Description**: Updates comment
 
@@ -177,7 +248,9 @@
 
 **Output**: Message "Comment successfully edited."
 
-* api/tickets/:ticket_id/comments/:id
+***
+
+### api/tickets/:ticket_id/comments/:id
 
 **Description**: Deletes comment
 
@@ -187,7 +260,9 @@
 
 **Output**: Message "Comment deleted."
 
-* api/users/:user_id/comments
+***
+
+### api/users/:user_id/comments
 
 **Description**: Creates comment connected to specific user and ticket
 
@@ -197,7 +272,9 @@
 
 **Output**: Message "Comment created."
 
-* api/users/:user_id/comments
+***
+
+### api/users/:user_id/comments
 
 **Description**: List all comments that are connected to specific user
 
@@ -206,10 +283,31 @@
 **Input parameters**: user_id
 
 **Output:** JSON representation
-{ "document": { "comments": [  {"id": ?, "user_id": ?,  "ticket_id": ?, "content": "?",
-   "created_at": "?","updated_at": "?" }]}, "status": { "message": "?", "exception_message": ?,  "stacktrace": ? }}
+```json
+{
+    "document": {
+        "comments": [
+            {
+                "id": ?,
+                "user_id": ?,
+                "ticket_id": ?,
+                "content": ?,
+                "created_at": ?,
+                "updated_at": ?
+            }
+        ]
+    },
+    "status": {
+        "message": ?,
+        "exception_message": ?,
+        "stacktrace": ?
+    }
+}
+```
 
-* api/users/:user_id/comments/:id
+***
+
+### api/users/:user_id/comments/:id
 
 **Description**: Shows specific comment
 
@@ -218,9 +316,29 @@
 **Input parameters**: user_id,id
 
 **Output**: JSON representation
-{ "document": {"foundedComment": "{\"id\":?,\"user_id\":?,\"ticket_id\":?,\"content\":\"?\",\"created_at\":\"?\",\"updated_at\":\"?\"}" },"status": { "message": "OK",  "exception_message": null,  "stacktrace": null}}
+```json
+{
+    "document": {
+        "foundedComment": {
+            "id":?,
+            "user_id":?,
+            "ticket_id":?,
+            "content":?,
+            "created_at":?,
+            "updated_at":?
+        }
+    },
+    "status": {
+        "message": "OK",
+        "exception_message": null,
+        "stacktrace": null
+    }
+}
+```
 
-* api/users/:user_id/comments/:id
+***
+
+### api/users/:user_id/comments/:id
 
 **Description**: Updates comment
 
@@ -230,7 +348,9 @@
 
 **Output*: Message "Comment successfully edited."
 
-* api/users/:user_id/comments/:id
+***
+
+### api/users/:user_id/comments/:id
 
 **Description**: Deletes comment
 
@@ -240,7 +360,9 @@
 
 **Output**: Message "Comment deleted."
 
-* api/projects/:project_id/backlogs
+***
+
+### api/projects/:project_id/backlogs
 
 **Description**: Shows all sprints, user stories connected to one project
 
@@ -249,6 +371,33 @@
 **Input parameters**: project_id
 
 **Output**: JSON representation
-{ "document": { "user_stories": [  { "id": ?, "name": "?", "description": "?", "tickets": []  },  ],"sprints": [ { "id": ?, "name": "?","start_date": ?,"end_date": ? } ] }, "status": { "message": "OK", "exception_message": null, "stacktrace": null}}
+```json
+{
+    "document": {
+        "user_stories": [
+            {
+                "id": ?,
+                "name": ?,
+                "description": ?,
+                "tickets": []
+            }
+        ],
+        "sprints": [
+            {
+                "id": ?,
+                "name": ?,
+                "start_date": ?,
+                "end_date": ?
+            }
+        ]
+    },
+    "status": {
+        "message": "OK",
+        "exception_message": null,
+        "stacktrace": null
+    }
+}
+```
+***
 
 
