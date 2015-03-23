@@ -1,3 +1,9 @@
+* /api/sessions
+**Description**: Authenticates the user
+**Method**: POST
+**Input parameters**: email, password
+**Output** Session key which is used to sign the other requests
+
 * /api/users     
                          
 **Description**: New user creation.  
@@ -91,6 +97,13 @@
 **Method**: DELETE  
 **Input parameters**: project_id, id  
 **Output**: Message "Member deleted."
+
+* /api/projects/:id/board
+
+**Description** Gets the active sprint of the project with with the id :id, with the tickets and user stories associated with that sprint.
+**Method**: GET
+**Input parameters**: id of project
+**Output**: Board object consisted of active sprint, tickets and user stories attached to it, grouped by ticket status ('to do', 'in progress', 'done'...)
 
 * /api/dashboard
 
