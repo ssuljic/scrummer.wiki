@@ -125,7 +125,7 @@
 **Description**: List all comment that are connected to specific ticket  
 **Method**: GET
 **Input parameters**: ticket_id
- **Output**: JSON representation
+**Output**: JSON representation
 { "document": { "comments": [  {"id": ?, "user_id": ?,  "ticket_id": ?, "content": "?",
    "created_at": "?","updated_at": "?" }]}, "status": { "message": "?", "exception_message": ?,  "stacktrace": ? }}
 
