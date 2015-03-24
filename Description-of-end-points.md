@@ -420,7 +420,28 @@
 
 **Input parameters**: NONE  
 
-**Output**: List of all projects (TO-DO add JSON representation)
+**Output**: JSON representation
+```json
+{
+    "document": {
+        "projects": [
+            {
+                "id": ?,
+                "name": ?,
+                "code_name": ?,
+                "description": ?,
+                "created_at": ?,
+                "updated_at": ?
+            }
+        ]
+    },
+    "status": {
+        "message": "OK",
+        "exception_message": null,
+        "stacktrace": null
+    }
+}
+```
 
 ***
 
@@ -432,7 +453,26 @@
 
 **Input parameters**: project_id  
 
-**Output**: Specific project (TO-DO add JSON representation)
+**Output**: JSON representation
+```json
+{
+    "document": {
+        "foundedProjects": {
+            "id": ?,
+            "name": ?,
+            "code_name": ?,
+            "description": ?,
+            "created_at": ?,
+            "updated_at": ?
+        }
+    },
+    "status": {
+        "message": "OK",
+        "exception_message": null,
+        "stacktrace": null
+    }
+}
+```
 
 ***
 
@@ -480,7 +520,29 @@
 
 **Input parameters**: project_id  
 
-**Output**: List of all tickets in specified project (TO-DO add JSON representation)
+**Output**: JSON representation
+```json
+{
+    "document": {
+        "tickets": [
+            {
+                "id": ?,
+                "seq": ?,
+                "description": ?,
+                "type_id": ?,
+                "project_id": ?,
+                "created_at": ?,
+                "updated_at": ?
+            }
+        ]
+    },
+    "status": {
+        "message": "OK",
+        "exception_message": null,
+        "stacktrace": null
+    }
+}
+```
 
 ***
 
@@ -492,7 +554,29 @@
 
 **Input parameters**: project_id, ticket_id  
 
-**Output**: Tickets in specified project (TO-DO add JSON representation)
+**Output**: JSON representation
+```json
+{
+    "document": {
+        "foundedTicket": [
+            {
+                "id": ?,
+                "seq": ?,
+                "description": ?,
+                "type_id": ?,
+                "project_id": ?,
+                "created_at": ?,
+                "updated_at": ?
+            }
+        ]
+    },
+    "status": {
+        "message": "OK",
+        "exception_message": null,
+        "stacktrace": null
+    }
+}
+```
 
 ***
 
