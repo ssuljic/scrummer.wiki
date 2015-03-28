@@ -406,7 +406,7 @@
 
 **Method**: POST
 
-**Input parameters**: NONE  
+**Input parameters**: name, code_name, description  
 
 **Output**: Message "Project added."
 
